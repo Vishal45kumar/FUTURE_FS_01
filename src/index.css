@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1220;
+  --color-ink-raised: #101a2c;
+  --color-paper: #f3f1ea;
+  --color-paper-dim: #c9cbd4;
+  --color-signal: #3ed9c2;
+  --color-signal-dim: #1f6e63;
+  --color-amber: #e8a33d;
+  --color-slate: #7a8699;
+  --color-line: rgba(243, 241, 234, 0.12);
+  --color-danger: #e8693d;
+
+  --font-display: "Space Grotesk", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --max-width-page: 1180px;
+
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+  --animate-edge-pulse: edge-pulse 2.6s ease-in-out infinite;
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+  @keyframes fade-in {
+    to { opacity: 1; }
+  }
+  @keyframes edge-pulse {
+    0%, 100% { stroke: #1f6e63; }
+    50% { stroke: #3ed9c2; }
+  }
+}
+
+/* Custom breakpoints used throughout (min-[861px]: etc. work natively in v4,
+   but named ones read cleaner — kept arbitrary values in components for
+   parity with the original build). */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-paper font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight leading-tight;
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
